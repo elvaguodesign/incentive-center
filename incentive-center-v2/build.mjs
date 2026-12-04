@@ -20,4 +20,6 @@ inner=inner.slice(0,start)+source.trimEnd()+inner.slice(end);
 output=output.replace(match[0],()=>match[0].replace(match[1],()=>escape(inner))).replace('<title>Source</title>','<title>Incentive Center · Vision prototype</title>').replace('title="Source" data-srcdoc','title="Incentive Center prototype" data-srcdoc');
 fs.writeFileSync(path.join(dir,'index.html'),output);
 fs.writeFileSync(path.join(dir,'incentive-center-insights.html'),output);
-console.log('Built index.html and incentive-center-insights.html with embedded contextual flow, styles and existing fonts.');
+// GitHub Pages publishes the repository root, so retain a complete root entry point too.
+fs.writeFileSync(path.join(dir,'..','index.html'),output);
+console.log('Built standalone exports and the repository-root GitHub Pages entry point.');
